@@ -239,7 +239,8 @@ export default function BookingForm({ car, onCarChange }) {
               <option value="">Any car</option>
               {CARS.map((item) => (
                 <option key={item.name} value={item.name}>
-                  {item.name} — {item.seats} (Rs {item.rate}/km)
+                  {item.name} — {item.seats}
+                  {item.rate !== null ? ` (Rs ${item.rate}/km)` : ''}
                 </option>
               ))}
             </select>

@@ -8,38 +8,53 @@ export const WHATSAPP_NUMBER = '919845976916';
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}`;
 export const TAGLINE = 'Explore • Travel • Discover';
 
-/* Fleet — name, seats, rate and gallery images exactly as supplied. */
+const photo = (dir, n, alt) => {
+  const src = `/images/${dir}/${dir}-${String(n).padStart(2, '0')}.webp`;
+  return { jpg: src, webp: src, alt };
+};
+
+const gallery = (dir, indices, name) =>
+  indices.map((n, i) => photo(dir, n, `${name} photo ${i + 1}`));
+
+/* Fleet — real client vehicles.
+   Excluded photos (contain third-party/extra phone numbers or names):
+   - dzire-02.webp ("Dhanvik" + 9008105219)
+   - carens-05.webp, carens-06.webp (9663051431 + dealer text)
+   - tt-04.webp ("SANTHU" + 9663051431)
+*/
 export const CARS = [
   {
     name: 'Etios',
     seats: '4 + 1',
     rate: 15,
-    image: 'etios',
-    gallery: [{ jpg: '/images/etios/1.jpg', webp: '/images/etios/1.webp', alt: 'Etios exterior' }]
+    cover: 0,
+    coverPosition: 'center center',
+    gallery: gallery('etios', [7, 6, 2, 4, 5, 1, 3], 'Etios')
   },
   {
-    name: 'Ertiga',
+    name: 'Dzire',
+    seats: '4 + 1',
+    rate: null,
+    cover: 0,
+    coverPosition: 'center 74%',
+    gallery: gallery('dzire', [1, 3, 4], 'Dzire')
+  },
+  {
+    name: 'Kia Carens',
+    // TODO: confirm 6+1 or 7+1 with the client
     seats: '6 + 1',
-    rate: 18,
-    image: 'ertiga',
-    gallery: [{ jpg: '/images/ertiga/1.jpg', webp: '/images/ertiga/1.webp', alt: 'Ertiga exterior' }]
-  },
-  {
-    name: 'Innova Crysta',
-    seats: '7 + 1',
-    rate: 20,
-    image: 'innova',
-    gallery: [{ jpg: '/images/innova/1.jpg', webp: '/images/innova/1.webp', alt: 'Innova Crysta exterior' }]
+    rate: null,
+    cover: 0,
+    coverPosition: 'center center',
+    gallery: gallery('carens', [2, 3, 4, 7, 8, 1], 'Kia Carens')
   },
   {
     name: 'Tempo Traveller',
     seats: '12 + 1',
     rate: 24,
-    image: 'tt',
-    gallery: [
-      { jpg: '/images/tt/1.jpg', webp: '/images/tt/1.webp', alt: 'Tempo Traveller exterior' },
-      { jpg: '/images/tt/2.jpg', webp: '/images/tt/2.webp', alt: 'Tempo Traveller interior' }
-    ]
+    cover: 0,
+    coverPosition: 'center 45%',
+    gallery: gallery('tt', [1, 3, 2], 'Tempo Traveller')
   }
 ];
 

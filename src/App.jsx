@@ -42,7 +42,7 @@ const NAV_LINKS = [
 function Logo() {
   return (
     <a className="logo" href="#top" aria-label="Manasvi Tours & Travels — back to top">
-      <img src="/images/logo.png" alt="Manasvi Tours & Travels" width="368" height="96" />
+      <img src="/images/logo.png" alt="Manasvi Tours & Travels" width="800" height="533" />
     </a>
   );
 }
@@ -107,17 +107,14 @@ function Hero() {
           </div>
 
           <div className="hero__photo">
-            <picture>
-              <source srcSet="/images/innova.webp" type="image/webp" />
-              <img
-                src="/images/innova.jpg"
-                alt="Innova Crysta from Manasvi Tours & Travels"
-                width="1200"
-                height="900"
-                fetchPriority="high"
-                decoding="async"
-              />
-            </picture>
+            <img
+              src="/images/etios/etios-07.webp"
+              alt="Toyota Etios sedan from Manasvi Tours & Travels"
+              width="1600"
+              height="721"
+              fetchPriority="high"
+              decoding="async"
+            />
           </div>
         </div>
       </div>
@@ -126,27 +123,33 @@ function Hero() {
 }
 
 function FleetCard({ car, onView, onBook }) {
+  const coverPhoto = car.gallery[car.cover ?? 0];
+
   return (
     <article className="car-card">
       <div className="car-card__media">
-        <picture>
-          <source srcSet={`/images/${car.image}.webp`} type="image/webp" />
-          <img
-            src={`/images/${car.image}.jpg`}
-            alt={car.name}
-            width="1200"
-            height="900"
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
+        <img
+          src={coverPhoto.webp}
+          alt={car.name}
+          width="1200"
+          height="900"
+          style={{ objectPosition: car.coverPosition || 'center center' }}
+          loading="lazy"
+          decoding="async"
+        />
         <div className="car-card__media-overlay" />
       </div>
       <div className="car-card__body">
         <h3 className="car-card__name">{car.name}</h3>
         <p className="car-card__seats">{car.seats} seats</p>
         <p className="car-card__price">
-          Rs {car.rate} <span>per km</span>
+          {car.rate !== null ? (
+            <>
+              Rs {car.rate} <span>per km</span>
+            </>
+          ) : (
+            'Call for rate'
+          )}
         </p>
         <div className="car-card__actions">
           {car.gallery.length > 0 && (

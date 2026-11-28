@@ -198,17 +198,17 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  padding: 5px 10px;
-  background: var(--calm-light);
+  padding: 4px 10px;
+  background: var(--white);
   border: 1px solid rgba(116,149,185,.4);
   border-radius: var(--r-sm);
   corner-shape: var(--corner);
   text-decoration: none;
 }
-.logo img { width: auto; height: 24px; }
+.logo img { width: auto; height: 34px; }
 @media (min-width: 768px) {
-  .logo { padding: 6px 12px; border-radius: 16px; }
-  .logo img { height: 28px; }
+  .logo { padding: 5px 12px; border-radius: 16px; }
+  .logo img { height: 40px; }
 }
 
 /* hamburger */
@@ -378,6 +378,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   background: var(--calm-soft);
   overflow: hidden;
 }
+.car-card__media > img,
 .car-card__media > picture > img {
   position: absolute;
   inset: 0;
@@ -388,6 +389,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 /* desktop hover zoom */
 @media (hover: hover) {
+  .car-card:hover .car-card__media > img,
   .car-card:hover .car-card__media > picture > img {
     transform: scale(1.04);
   }
@@ -732,10 +734,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   gap: var(--s2);
 }
 .footer .logo {
-  background: rgba(255,255,255,.1);
-  border-color: rgba(116,149,185,.3);
+  background: var(--white);
+  border-color: rgba(116,149,185,.35);
 }
-.footer .logo img { filter: brightness(0) invert(1); }
 .footer__tagline {
   font-size: 14px;
   color: rgba(255,255,255,.65);
