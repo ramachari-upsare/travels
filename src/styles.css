@@ -71,7 +71,12 @@ body {
   line-height: 1.6;
   color: var(--ink);
   background: var(--calm);
+  caret-color: var(--orange);
   -webkit-font-smoothing: antialiased;
+}
+::selection {
+  background: var(--orange);
+  color: var(--white);
 }
 h1, h2, h3 {
   margin: 0;
@@ -80,11 +85,12 @@ h1, h2, h3 {
   line-height: 1.08;
   letter-spacing: -0.02em;
   color: var(--navy);
+  text-wrap: balance;
 }
 p { margin: 0; }
 ul { margin: 0; padding: 0; list-style: none; }
 img { display: block; max-width: 100%; }
-a { color: var(--navy); }
+a { color: var(--navy); text-underline-offset: 0.18em; }
 button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
 
 /* ── focus ────────────────────────────────────────────────────────── */
@@ -382,18 +388,15 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .car-card {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(160deg, var(--white) 0%, var(--calm-light) 60%, #ece6ee 100%);
-  border: 1px solid rgba(116, 149, 185, 0.72);
+  background: linear-gradient(160deg, var(--white) 0%, var(--calm-light) 65%, #ece6ee 100%);
+  border: 1px solid rgba(116, 149, 185, 0.65);
   border-radius: var(--r-card);
   corner-shape: var(--corner);
   overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+  transition: border-color .22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @media (hover: hover) {
   .car-card:hover {
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-lg);
     border-color: var(--navy);
   }
 }
@@ -410,20 +413,14 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform .4s ease;
+  transition: transform .4s cubic-bezier(0.16, 1, 0.3, 1);
 }
-/* desktop hover zoom */
+/* desktop hover zoom on child image only — card stays put */
 @media (hover: hover) {
   .car-card:hover .car-card__media > img,
   .car-card:hover .car-card__media > picture > img {
     transform: scale(1.04);
   }
-}
-.car-card__media-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(20,40,63,.18), transparent 50%);
-  pointer-events: none;
 }
 .car-card__body {
   display: flex;
@@ -433,7 +430,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   padding: var(--s3);
 }
 .car-card__name { font-size: 22px; letter-spacing: -0.01em; }
-.car-card__seats { font-size: 15px; font-weight: 500; color: var(--muted); }
+.car-card__seats { font-size: 15px; font-weight: 500; color: var(--muted); font-variant-numeric: tabular-nums; }
 .car-card__price {
   margin-top: var(--s1);
   margin-bottom: var(--s3);
@@ -442,6 +439,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-weight: 800;
   line-height: 1.15;
   color: var(--orange-text);
+  font-variant-numeric: tabular-nums;
 }
 .car-card__price span { font-size: 15px; font-weight: 500; color: var(--muted); }
 .car-card__actions {
@@ -478,11 +476,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   gap: 12px;
   padding: var(--s2);
   min-height: 100px;
-  background: linear-gradient(155deg, var(--white) 0%, var(--calm-light) 100%);
+  background: var(--calm-light);
   border: 1px solid rgba(116,149,185,.55);
   border-radius: var(--r-card);
   corner-shape: var(--corner);
-  box-shadow: var(--shadow);
 }
 @media (min-width: 768px) {
   .service-item { padding: var(--s3); min-height: 116px; }
@@ -491,10 +488,9 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
+  width: 36px;
+  height: 36px;
   background: var(--calm-soft);
-  border: 1px solid rgba(116,149,185,.5);
   border-radius: var(--r-sm);
   corner-shape: var(--corner);
   color: var(--steel);
@@ -606,6 +602,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   color: var(--white);
   background: var(--navy);
   border-radius: 12px;
@@ -823,6 +820,16 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .page { padding-bottom: 0; }
 }
 
+@keyframes galleryIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes galleryPhoto {
+  from { opacity: 0.4; transform: scale(0.985); }
+  to { opacity: 1; transform: scale(1); }
+}
+
 /* ── gallery modal ────────────────────────────────────────────────── */
 .gallery-overlay {
   position: fixed;
@@ -842,6 +849,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   gap: var(--s2);
   max-width: 920px;
   width: 100%;
+  animation: galleryIn 220ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .gallery-overlay__stage {
   position: relative;
@@ -858,6 +866,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   corner-shape: var(--corner);
   pointer-events: none;
   user-select: none;
+  animation: galleryPhoto 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .gallery-overlay__close {
   position: fixed;
@@ -874,8 +883,10 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   background: rgba(27, 54, 90, 0.9);
   border: 1.5px solid rgba(255,255,255,.45);
   border-radius: 50%;
+  transition: background-color .15s, border-color .15s, transform .12s;
 }
 .gallery-overlay__close:hover { background: var(--orange); border-color: var(--orange); }
+.gallery-overlay__close:active { transform: scale(0.94); }
 .gallery-overlay__footer {
   display: flex;
   flex-direction: column;
@@ -886,6 +897,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   padding: 6px 14px;
   font-size: 14px;
   font-weight: 700;
+  font-variant-numeric: tabular-nums;
   color: var(--white);
   background: rgba(27,54,90,.85);
   border: 1px solid rgba(116,149,185,.45);
@@ -944,5 +956,6 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .hero, .section--booking { animation: none; }
+  .gallery-overlay__inner, .gallery-overlay__img { animation: none; }
   .car-card, .car-card__media > img, .car-card__media > picture > img { transition: none; }
 }

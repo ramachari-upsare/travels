@@ -64,6 +64,7 @@ export default function Gallery({ photos, startIndex = 0, onClose }) {
       <div className="gallery-overlay__inner" onClick={(e) => e.stopPropagation()}>
         <div className="gallery-overlay__stage">
           <img
+            key={photo.webp}
             src={photo.webp}
             alt={photo.alt}
             className="gallery-overlay__img"

@@ -137,7 +137,6 @@ function FleetCard({ car, onView, onBook }) {
           loading="lazy"
           decoding="async"
         />
-        <div className="car-card__media-overlay" />
       </div>
       <div className="car-card__body">
         <h3 className="car-card__name">{car.name}</h3>
@@ -181,7 +180,7 @@ function Fleet({ onChooseCar, onViewGallery }) {
         <span className="section-label">Fleet</span>
         <h2 className="section-title" id="fleet-title">Our vehicles</h2>
         <p className="section-desc">
-          Well-maintained cars for every group size, with an experienced driver.
+          Etios, Dzire, Kia Carens, and Tempo Traveller — view photos or book directly.
         </p>
 
         <div className="fleet-grid">
@@ -210,7 +209,7 @@ function Services() {
         <span className="section-label">Services</span>
         <h2 className="section-title" id="services-title">What we offer</h2>
         <p className="section-desc">
-          Ride anywhere in India — from a quick city trip to a long outstation journey.
+          Local, outstation, airport pick-up and drop, and all-India service.
         </p>
 
         <div className="services-grid">
@@ -306,7 +305,7 @@ function Footer() {
 function MobileBar() {
   return (
     <nav className="mobile-bar" aria-label="Quick actions">
-      <p className="mobile-bar__helper">Ready to book? Reach us instantly.</p>
+      <p className="mobile-bar__helper">Call or WhatsApp {PHONE_DISPLAY}</p>
       <div className="mobile-bar__buttons">
         <a className="btn btn--orange mobile-bar__btn" href={PHONE_TEL}>Call</a>
         <a
