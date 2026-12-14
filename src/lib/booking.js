@@ -16,12 +16,7 @@ const photo = (dir, n, alt) => {
 const gallery = (dir, indices, name) =>
   indices.map((n, i) => photo(dir, n, `${name} photo ${i + 1}`));
 
-/* Fleet — real client vehicles.
-   Excluded photos (contain third-party/extra phone numbers or names):
-   - dzire-02.webp ("Dhanvik" + 9008105219)
-   - carens-05.webp, carens-06.webp (9663051431 + dealer text)
-   - tt-04.webp ("SANTHU" + 9663051431)
-*/
+/* Fleet — real client vehicles with enhanced photos. */
 export const CARS = [
   {
     name: 'Etios',
@@ -29,15 +24,15 @@ export const CARS = [
     rate: 15,
     cover: 0,
     coverPosition: 'center center',
-    gallery: gallery('etios', [7, 6, 2, 4, 5, 1, 3], 'Etios')
+    gallery: gallery('etios', [1, 4, 5, 2, 3, 6, 7], 'Etios')
   },
   {
     name: 'Dzire',
     seats: '4 + 1',
     rate: null,
     cover: 0,
-    coverPosition: 'center 74%',
-    gallery: gallery('dzire', [1, 3, 4], 'Dzire')
+    coverPosition: 'center center',
+    gallery: gallery('dzire', [1, 2, 3, 4, 5], 'Dzire')
   },
   {
     name: 'Kia Carens',
@@ -46,15 +41,15 @@ export const CARS = [
     rate: null,
     cover: 0,
     coverPosition: 'center center',
-    gallery: gallery('carens', [2, 3, 4, 7, 8, 1], 'Kia Carens')
+    gallery: gallery('carens', [1, 3, 4, 5, 2, 6, 7, 8], 'Kia Carens')
   },
   {
     name: 'Tempo Traveller',
     seats: '12 + 1',
     rate: 24,
     cover: 0,
-    coverPosition: 'center 45%',
-    gallery: gallery('tt', [1, 3, 2], 'Tempo Traveller')
+    coverPosition: 'center 35%',
+    gallery: gallery('tt', [1, 2, 3, 4], 'Tempo Traveller')
   }
 ];
 

@@ -108,10 +108,10 @@ function Hero() {
 
           <div className="hero__photo">
             <img
-              src="/images/etios/etios-07.webp"
+              src="/images/etios/etios-01.webp"
               alt="Toyota Etios sedan from Manasvi Tours & Travels"
-              width="1600"
-              height="721"
+              width="1086"
+              height="468"
               fetchPriority="high"
               decoding="async"
             />

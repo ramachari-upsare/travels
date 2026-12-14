@@ -134,8 +134,17 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 }
 .btn:active { transform: scale(0.97); }
 
-.btn--orange { background: var(--orange); border-color: var(--orange); color: var(--white); }
-.btn--orange:hover { background: var(--orange-deep); border-color: var(--orange-deep); }
+.btn--orange {
+  background: linear-gradient(135deg, #e77a52 0%, var(--orange) 52%, var(--orange-deep) 100%);
+  border-color: var(--orange);
+  color: var(--white);
+  box-shadow: 0 4px 14px rgba(223, 108, 67, 0.28);
+}
+.btn--orange:hover {
+  background: linear-gradient(135deg, var(--orange) 0%, var(--orange-deep) 100%);
+  border-color: var(--orange-deep);
+  box-shadow: 0 6px 18px rgba(196, 89, 47, 0.36);
+}
 
 .btn--ghost { background: transparent; border-color: rgba(255,255,255,.55); color: var(--white); }
 .btn--ghost:hover { background: var(--white); border-color: var(--white); color: var(--navy); }
@@ -277,15 +286,23 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   .header__cta { display: inline-flex; margin-left: var(--s1); }
 }
 
+@keyframes gradientFlow {
+  0% { background-position: 0% 45%; }
+  50% { background-position: 100% 55%; }
+  100% { background-position: 0% 45%; }
+}
+
 /* ── hero ─────────────────────────────────────────────────────────── */
 .hero {
   position: relative;
   overflow: hidden;
   color: var(--white);
   background:
-    radial-gradient(90% 80% at 85% 10%, rgba(116,149,185,.32), transparent 55%),
-    radial-gradient(70% 65% at 10% 90%, rgba(226,164,152,.18), transparent 50%),
-    var(--navy);
+    radial-gradient(65% 75% at 88% 12%, rgba(116,149,185,.38), transparent 58%),
+    radial-gradient(55% 60% at 8% 88%, rgba(226,164,152,.22), transparent 55%),
+    linear-gradient(125deg, #152b49 0%, var(--navy) 45%, #23446f 75%, #162e4e 100%);
+  background-size: 160% 160%;
+  animation: gradientFlow 16s ease-in-out infinite;
 }
 .hero__container {
   position: relative;
@@ -365,12 +382,20 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .car-card {
   display: flex;
   flex-direction: column;
-  background: var(--calm-light);
-  border: 1px solid var(--steel);
+  background: linear-gradient(160deg, var(--white) 0%, var(--calm-light) 60%, #ece6ee 100%);
+  border: 1px solid rgba(116, 149, 185, 0.72);
   border-radius: var(--r-card);
   corner-shape: var(--corner);
   overflow: hidden;
   box-shadow: var(--shadow);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+@media (hover: hover) {
+  .car-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+    border-color: var(--navy);
+  }
 }
 .car-card__media {
   position: relative;
@@ -453,10 +478,11 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   gap: 12px;
   padding: var(--s2);
   min-height: 100px;
-  background: var(--calm-light);
-  border: 1px solid rgba(116,149,185,.45);
+  background: linear-gradient(155deg, var(--white) 0%, var(--calm-light) 100%);
+  border: 1px solid rgba(116,149,185,.55);
   border-radius: var(--r-card);
   corner-shape: var(--corner);
+  box-shadow: var(--shadow);
 }
 @media (min-width: 768px) {
   .service-item { padding: var(--s3); min-height: 116px; }
@@ -479,8 +505,11 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* ── booking ──────────────────────────────────────────────────────── */
 .section--booking {
   background:
-    radial-gradient(80% 60% at 20% 80%, rgba(116,149,185,.12), transparent 50%),
-    var(--navy);
+    radial-gradient(60% 55% at 15% 85%, rgba(116,149,185,.22), transparent 55%),
+    radial-gradient(50% 50% at 88% 15%, rgba(226,164,152,.14), transparent 50%),
+    linear-gradient(135deg, #132642 0%, var(--navy) 50%, #21406a 100%);
+  background-size: 160% 160%;
+  animation: gradientFlow 18s ease-in-out infinite;
   color: var(--white);
 }
 
@@ -802,26 +831,39 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(10,18,32,.92);
+  background: radial-gradient(circle at 50% 40%, rgba(27,54,90,.96), rgba(10,18,32,.97));
   padding: var(--s3);
 }
 .gallery-overlay__inner {
   position: relative;
-  max-width: 900px;
-  max-height: 85vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  max-width: 920px;
+  width: 100%;
+}
+.gallery-overlay__stage {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
 }
 .gallery-overlay__img {
   width: 100%;
-  max-height: 80vh;
+  max-height: 76vh;
   object-fit: contain;
   border-radius: var(--r-card);
   corner-shape: var(--corner);
+  pointer-events: none;
+  user-select: none;
 }
 .gallery-overlay__close {
-  position: absolute;
+  position: fixed;
   top: var(--s2);
   right: var(--s2);
+  z-index: 20;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -829,44 +871,78 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
   height: 48px;
   font-size: 22px;
   color: var(--white);
-  background: rgba(20, 36, 64, 0.85);
-  border: 1px solid rgba(255,255,255,.35);
+  background: rgba(27, 54, 90, 0.9);
+  border: 1.5px solid rgba(255,255,255,.45);
   border-radius: 50%;
 }
-.gallery-overlay__close:hover { background: rgba(255,255,255,.25); }
+.gallery-overlay__close:hover { background: var(--orange); border-color: var(--orange); }
+.gallery-overlay__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
 .gallery-overlay__counter {
-  position: absolute;
-  bottom: var(--s2);
-  left: 50%;
-  transform: translateX(-50%);
   padding: 6px 14px;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   color: var(--white);
-  background: rgba(10,18,32,.65);
+  background: rgba(27,54,90,.85);
+  border: 1px solid rgba(116,149,185,.45);
   border-radius: 20px;
+}
+.gallery-overlay__dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+.gallery-overlay__dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  transition: background-color .15s, transform .15s;
+}
+.gallery-overlay__dot--active {
+  background: var(--orange);
+  transform: scale(1.25);
 }
 .gallery-overlay__arrow {
   position: absolute;
   top: 50%;
+  z-index: 15;
   transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
   width: 48px;
   height: 48px;
-  font-size: 28px;
   color: var(--white);
-  background: rgba(255,255,255,.12);
-  border: 1px solid rgba(255,255,255,.25);
+  background: rgba(27, 54, 90, 0.9);
+  border: 1.5px solid rgba(255,255,255,.45);
   border-radius: 50%;
+  box-shadow: 0 4px 14px rgba(0,0,0,.35);
+  transition: background-color .15s, border-color .15s, transform .12s;
 }
-.gallery-overlay__arrow:hover { background: rgba(255,255,255,.25); }
-.gallery-overlay__arrow--prev { left: var(--s2); }
-.gallery-overlay__arrow--next { right: var(--s2); }
+.gallery-overlay__arrow svg {
+  width: 24px;
+  height: 24px;
+}
+.gallery-overlay__arrow:hover {
+  background: var(--orange);
+  border-color: var(--orange);
+}
+.gallery-overlay__arrow:active {
+  transform: translateY(-50%) scale(0.94);
+}
+.gallery-overlay__arrow--prev { left: var(--s1); }
+.gallery-overlay__arrow--next { right: var(--s1); }
 
 /* ── reduced motion ───────────────────────────────────────────────── */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .car-card__media > picture > img { transition: none; }
+  .hero, .section--booking { animation: none; }
+  .car-card, .car-card__media > img, .car-card__media > picture > img { transition: none; }
 }
